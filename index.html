@@ -506,7 +506,7 @@
           <div>
             <span class="text-xs font-extrabold uppercase bg-amber-100 text-amber-900 px-3 py-1 rounded-full border border-amber-400">Student Account &amp; Payment (RM) <em class="font-normal">(Akaun &amp; Bayaran)</em></span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">💎 PACKAGES &amp; UNLOCK ACCESS</h2>
-            <p class="text-xs sm:text-sm text-emerald-700">Pay via <strong>DuitNow QR</strong> or <strong>E-Wallet</strong>, send receipt to your email, and keep your unlocked games saved to your account!<br/><em>Bayar melalui DuitNow QR atau E-Wallet, hantar resit ke e-mel, dan pakej kekal tersimpan pada akaun anda!</em></p>
+            <p class="text-xs sm:text-sm text-emerald-700">Pay via <strong>DuitNow QR</strong> or <strong>E-Wallet</strong>, set your account login &amp; password, and send your receipt to email!<br/><em>Bayar melalui DuitNow QR atau E-Wallet, tetapkan log masuk &amp; kata laluan akaun anda, dan hantar resit ke e-mel!</em></p>
           </div>
           <div class="flex gap-2">
             <button onclick="openAccountModal()" class="btn-sky px-3.5 py-2 rounded-xl text-xs font-extrabold">👤 <span id="pkg-acc-label">Guest</span></button>
@@ -653,13 +653,15 @@
           <div id="acc-view-name" class="text-lg font-extrabold text-emerald-950">Student</div>
           <div id="acc-view-email" class="text-xs font-bold text-emerald-800">email</div>
           <div class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950" id="acc-view-tier">Plan</div>
+          <p class="text-[11px] text-emerald-700 mt-2">✅ Unlocked games &amp; stars stay linked to your email &amp; password.<br/><em>Game yang dibuka &amp; bintang kekal pada e-mel &amp; kata laluan anda.</em></p>
         </div>
         <button onclick="logoutStudentAccount()" class="w-full py-2.5 rounded-xl font-extrabold text-xs bg-rose-100 text-rose-800 border-2 border-rose-300">🚪 Log Out <em class="font-normal">(Log Keluar)</em></button>
       </div>
       <div id="account-auth-form" class="space-y-3 text-xs font-bold text-emerald-900">
+        <p class="text-emerald-800 leading-relaxed">Log in with your registered <strong>Email &amp; Password</strong> to access your purchased packages without paying again.<br/><em class="text-emerald-700">Log masuk menggunakan E-mel &amp; Kata Laluan anda untuk akses pakej yang telah dibayar.</em></p>
         <div><label class="block mb-1">Full Name <em class="font-normal">(Nama Penuh)</em></label><input id="auth-name" type="text" placeholder="e.g., Siti Fatimah" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
         <div><label class="block mb-1">Email Address <em class="font-normal">(Alamat E-mel)</em></label><input id="auth-email" type="email" placeholder="e.g., student@email.com" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
-        <div><label class="block mb-1">Password / PIN <em class="font-normal">(Kata Laluan, min 4 aksara)</em></label><input id="auth-pass" type="password" placeholder="••••••" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
+        <div><label class="block mb-1">Password <em class="font-normal">(Kata Laluan, min 4 aksara)</em></label><input id="auth-pass" type="password" placeholder="••••••" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
         <p id="auth-error" class="hidden text-red-600 font-extrabold"></p>
         <button onclick="submitStudentAuth()" class="btn-leaf w-full py-3 rounded-xl font-extrabold text-sm">🔑 Log In / Register <em class="text-xs font-normal">(Log Masuk / Daftar)</em></button>
       </div>
@@ -674,51 +676,86 @@
       <p id="lock-modal-desc" class="text-xs sm:text-sm text-emerald-800 mt-2"></p>
       <div class="mt-5 flex flex-col gap-2.5">
         <button onclick="toggleModal('modal-package-lock', false); showScreen('packages');" class="btn-wood w-full py-3 rounded-xl font-extrabold text-sm">💎 Unlock via QR / E-Wallet <em class="text-xs font-normal">(Buka Pakej)</em></button>
-        <button onclick="toggleModal('modal-package-lock', false); openNotesModule(1, 'notes');" class="btn-sky w-full py-2.5 rounded-xl font-extrabold text-xs">📘 Free Overview <em class="font-normal">(Ringkasan Percuma)</em></button>
+        <button onclick="toggleModal('modal-package-lock', false); openAccountModal();" class="btn-sky w-full py-2.5 rounded-xl font-extrabold text-xs">🔑 Already Paid? Log In Account <em class="font-normal">(Sudah Bayar? Log Masuk)</em></button>
         <button onclick="toggleModal('modal-package-lock', false)" class="text-xs font-bold text-gray-500 hover:underline mt-1">Close <em class="font-normal">(Tutup)</em></button>
       </div>
     </div>
   </div>
 
   <div id="modal-checkout" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="panel-botany max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+    <div class="panel-botany max-w-md w-full p-6 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b-2 border-emerald-200 pb-3 mb-4">
-        <h3 class="text-xl font-extrabold text-emerald-950">💳 Payment Checkout (RM) <em class="text-sm font-bold text-emerald-700">(Pembayaran)</em></h3>
+        <h3 class="text-xl font-extrabold text-emerald-950">💳 Payment &amp; Account Setup <em class="text-sm font-bold text-emerald-700">(Bayaran &amp; Akaun)</em></h3>
         <button onclick="toggleModal('modal-checkout', false)" class="bg-red-100 text-red-700 font-bold w-8 h-8 rounded-lg">✕</button>
       </div>
-      <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-400 mb-4">
+
+      <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-400 mb-4">
         <div class="text-xs font-bold text-amber-800">SELECTED PACKAGE <em class="font-normal">(Pakej Dipilih)</em>:</div>
         <div id="checkout-pkg-title" class="text-lg font-extrabold text-emerald-950">Starter Game Pack</div>
-        <div id="checkout-pkg-price" class="text-2xl font-extrabold text-amber-700 mt-1">RM 9.90</div>
+        <div id="checkout-pkg-price" class="text-2xl font-extrabold text-amber-700 mt-0.5">RM 9.90</div>
         <p id="checkout-pkg-items" class="text-xs text-emerald-800 mt-1"></p>
       </div>
-      <div class="space-y-2.5 mb-4 text-xs font-bold text-emerald-900">
-        <div><label class="block mb-1">Student Name <em class="font-normal">(Nama Pelajar)</em></label><input id="pay-buyer-name" type="text" placeholder="e.g., Siti Fatimah" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
-        <div><label class="block mb-1">Email Address <em class="font-normal">(E-mel untuk Resit)</em></label><input id="pay-buyer-email" type="email" placeholder="e.g., student@email.com" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white text-emerald-950" /></div>
+
+      <div class="bg-sky-50/90 p-3.5 rounded-2xl border-2 border-sky-300 space-y-2.5 mb-4 text-xs font-bold text-emerald-900">
+        <div class="text-sky-900 font-extrabold uppercase">🔑 Step 1: Student Login &amp; Password <em class="font-normal">(Akses Kekal Tanpa Bayar Semula)</em></div>
+        <div>
+          <label class="block mb-1">Full Name <em class="font-normal">(Nama Penuh)</em></label>
+          <input id="pay-buyer-name" type="text" placeholder="e.g., Siti Fatimah" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" />
+        </div>
+        <div>
+          <label class="block mb-1">Email Address <em class="font-normal">(E-mel Log Masuk &amp; Resit)</em></label>
+          <input id="pay-buyer-email" type="email" placeholder="e.g., student@email.com" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" />
+        </div>
+        <div>
+          <label class="block mb-1">Create Password <em class="font-normal">(Kata Laluan Akaun, min 4 aksara)</em></label>
+          <input id="pay-buyer-pass" type="text" placeholder="e.g., biologi123" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" />
+        </div>
       </div>
+
+      <div class="text-xs font-extrabold text-emerald-900 uppercase mb-2">💳 Step 2: Payment Method <em class="font-normal">(Kaedah Bayaran)</em></div>
       <div class="grid grid-cols-2 gap-2 mb-3 text-xs font-extrabold">
         <button type="button" id="tab-pay-qr" onclick="switchPaymentMethod('qr')" class="py-2.5 rounded-xl border-2 bg-pink-600 text-white border-pink-900">📱 DuitNow QR</button>
         <button type="button" id="tab-pay-ewallet" onclick="switchPaymentMethod('ewallet')" class="py-2.5 rounded-xl border-2 bg-white text-emerald-950 border-emerald-300">👛 E-Wallet</button>
       </div>
+
       <div id="panel-pay-qr" class="space-y-2.5 mb-4 text-xs font-bold text-emerald-900 bg-pink-50/80 p-3.5 rounded-2xl border-2 border-pink-300 text-center">
-        <div class="font-extrabold text-pink-800">DUITNOW QR • POLLEN PATROL EDU</div>
-        <div class="inline-block bg-white p-2 rounded-xl border-2 border-pink-500">
-          <svg width="110" height="110" viewBox="0 0 100 100">
-            <rect x="6" y="6" width="24" height="24" fill="#111"/><rect x="11" y="11" width="14" height="14" fill="#fff"/><rect x="15" y="15" width="6" height="6" fill="#111"/>
-            <rect x="70" y="6" width="24" height="24" fill="#111"/><rect x="75" y="11" width="14" height="14" fill="#fff"/><rect x="79" y="15" width="6" height="6" fill="#111"/>
-            <rect x="6" y="70" width="24" height="24" fill="#111"/><rect x="11" y="75" width="14" height="14" fill="#fff"/><rect x="15" y="79" width="6" height="6" fill="#111"/>
-            <rect x="38" y="38" width="24" height="24" rx="4" fill="#db2777"/><text x="50" y="53" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">QR</text>
-          </svg>
+        <div class="font-extrabold text-pink-800">SCAN DUITNOW QR TO PAY <em class="font-normal">(Imbas QR untuk Bayar)</em></div>
+        <div class="inline-block bg-white p-2 rounded-2xl border-2 border-pink-500 shadow-sm">
+          <img src="qr-duitnow.jpg" alt="DuitNow QR Code" class="w-48 h-48 object-contain mx-auto rounded-xl" />
         </div>
-        <div class="text-left"><label class="block mb-1">DuitNow Reference No. <em class="font-normal">(No. Rujukan)</em></label><input id="pay-qr-ref" type="text" placeholder="e.g., DN20261201001" class="w-full px-3 py-2 rounded-xl border-2 border-pink-300 bg-white text-emerald-950" /></div>
+        <div>
+          <a href="qr-duitnow.jpg" target="_blank" class="text-[11px] font-extrabold text-pink-700 underline">🔍 Open Full-Size QR Image <em class="font-normal">(Besarkan Gambar QR)</em></a>
+        </div>
+        <div class="text-left">
+          <label class="block mb-1">DuitNow Reference No. <em class="font-normal">(No. Rujukan Resit)</em></label>
+          <input id="pay-qr-ref" type="text" placeholder="e.g., DN20261202001" class="w-full px-3 py-2 rounded-xl border-2 border-pink-300 bg-white text-emerald-950" />
+        </div>
       </div>
+
       <div id="panel-pay-ewallet" class="hidden space-y-2.5 mb-4 text-xs font-bold text-emerald-900 bg-sky-50/80 p-3.5 rounded-2xl border-2 border-sky-300">
-        <div><label class="block mb-1">E-Wallet</label><select id="pay-ewallet-provider" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950"><option value="Touch 'n Go eWallet">Touch 'n Go eWallet</option><option value="MAE">MAE</option><option value="GrabPay">GrabPay</option></select></div>
-        <div><label class="block mb-1">Mobile No. (+60) <em class="font-normal">(No. Telefon)</em></label><input id="pay-ewallet-phone" type="tel" placeholder="019-4920703" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" /></div>
-        <div><label class="block mb-1">Transaction ID <em class="font-normal">(ID Transaksi)</em></label><input id="pay-ewallet-ref" type="text" placeholder="TNG99210" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" /></div>
+        <div>
+          <label class="block mb-1">E-Wallet Provider <em class="font-normal">(Penyedia E-Wallet)</em></label>
+          <select id="pay-ewallet-provider" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950">
+            <option value="Touch 'n Go eWallet">Touch 'n Go eWallet</option>
+            <option value="MAE by Maybank2u">MAE by Maybank2u</option>
+            <option value="GrabPay">GrabPay</option>
+            <option value="ShopeePay">ShopeePay</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1">Mobile No. (+60) <em class="font-normal">(No. Telefon)</em></label>
+          <input id="pay-ewallet-phone" type="tel" placeholder="019-4920703" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" />
+        </div>
+        <div>
+          <label class="block mb-1">Transaction ID <em class="font-normal">(ID Transaksi)</em></label>
+          <input id="pay-ewallet-ref" type="text" placeholder="e.g., TNG99210" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-emerald-950" />
+        </div>
       </div>
+
       <p id="pay-error-msg" class="hidden text-xs font-extrabold text-red-600 mb-3"></p>
-      <button onclick="confirmPayment()" class="btn-leaf w-full py-3.5 rounded-xl font-extrabold text-sm">✅ Verify Payment &amp; Unlock <em class="text-xs font-normal">(Sahkan &amp; Buka)</em></button>
+      <button onclick="confirmPayment()" class="btn-leaf w-full py-3.5 rounded-xl font-extrabold text-sm">
+        ✅ Verify Payment, Create Account &amp; Unlock <em class="text-xs font-normal">(Sahkan &amp; Buka)</em>
+      </button>
     </div>
   </div>
 
@@ -750,8 +787,8 @@
   </div>
 
   <script>
-    const STORAGE_ACCOUNTS_KEY = 'pollen_patrol_accounts_v7';
-    const STORAGE_CURRENT_USER_KEY = 'pollen_patrol_active_email_v7';
+    const STORAGE_ACCOUNTS_KEY = 'pollen_patrol_accounts_v8';
+    const STORAGE_CURRENT_USER_KEY = 'pollen_patrol_active_email_v8';
 
     const state = {
       screen: 'menu',
@@ -831,6 +868,110 @@
       ]}
     ];
 
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === 'shoot') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.16);
+          osc.start(now); osc.stop(now + 0.16);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.32);
+          osc.start(now); osc.stop(now + 0.32);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.24);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.24);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.18, now + idx * 0.09);
+            g.gain.linearRampToValueAtTime(0.01, now + idx * 0.09 + 0.25);
+            o.start(now + idx * 0.09);
+            o.stop(now + idx * 0.09 + 0.25);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playSfx('click');
+    }
+
+    function toggleModal(id, show) {
+      playSfx('click');
+      const el = document.getElementById(id);
+      if (show) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    }
+
+    const SPM_TIPS = [
+      "Bisexual flowers (lily) have both stamen & carpel.<br/><em>Bunga biseksual (lili) mempunyai kedua-dua stamen &amp; karpel.</em>",
+      "Pollen = Meiosis (2n → 4n tetrad) + 1x Mitosis.<br/><em>Debunga = Meiosis (2n → tetrad 4n) + 1x Mitosis.</em>",
+      "80% pollination is Biotic; 20% is Abiotic.<br/><em>80% pendebungaan ialah Biotik; 20% ialah Abiotik.</em>",
+      "Double fertilisation = Zygote (2n) + Endosperm (3n).<br/><em>Persenyawaan ganda dua = Zigot (2n) + Endosperma (3n).</em>"
+    ];
+
+    function floraSpeak(msg, mood = 'happy') {
+      const bubble = document.getElementById('flora-bubble');
+      const textEl = document.getElementById('flora-message');
+      const eyeL = document.getElementById('flora-eye-l');
+      const eyeR = document.getElementById('flora-eye-r');
+      textEl.innerHTML = msg;
+
+      bubble.classList.remove('border-emerald-600', 'border-amber-500', 'border-red-500');
+      if (mood === 'error') {
+        bubble.classList.add('border-red-500');
+        eyeL.setAttribute('fill', '#f87171');
+        eyeR.setAttribute('fill', '#f87171');
+      } else if (mood === 'celebrate') {
+        bubble.classList.add('border-amber-500');
+        eyeL.setAttribute('fill', '#facc15');
+        eyeR.setAttribute('fill', '#facc15');
+      } else {
+        bubble.classList.add('border-emerald-600');
+        eyeL.setAttribute('fill', '#34d399');
+        eyeR.setAttribute('fill', '#34d399');
+      }
+    }
+
+    function giveRandomTip() {
+      playSfx('click');
+      floraSpeak(SPM_TIPS[Math.floor(Math.random() * SPM_TIPS.length)], 'celebrate');
+    }
+
     function getAllAccounts() {
       try { return JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS_KEY)) || {}; } catch (e) { return {}; }
     }
@@ -842,7 +983,11 @@
       if (!accounts[state.currentUserEmail]) return;
       accounts[state.currentUserEmail] = {
         ...accounts[state.currentUserEmail],
-        name: state.studentName, packageTier: state.packageTier, xp: state.xp, missionStars: state.missionStars, receipts: state.receipts
+        name: state.studentName,
+        packageTier: state.packageTier,
+        xp: state.xp,
+        missionStars: state.missionStars,
+        receipts: state.receipts
       };
       saveAllAccounts(accounts);
     }
@@ -865,13 +1010,15 @@
       const authForm = document.getElementById('account-auth-form');
       document.getElementById('auth-error').classList.add('hidden');
       if (state.currentUserEmail) {
-        loggedView.classList.remove('hidden'); authForm.classList.add('hidden');
+        loggedView.classList.remove('hidden');
+        authForm.classList.add('hidden');
         document.getElementById('acc-view-name').textContent = state.studentName;
         document.getElementById('acc-view-email').textContent = state.currentUserEmail;
         const tierNames = { free: 'Free Pack (RM 0)', starter: 'Starter Game Pack (RM 9.90)', mastery: 'Full Mastery Pass (RM 16.90)' };
         document.getElementById('acc-view-tier').textContent = `Plan: ${tierNames[state.packageTier]}`;
       } else {
-        loggedView.classList.add('hidden'); authForm.classList.remove('hidden');
+        loggedView.classList.add('hidden');
+        authForm.classList.remove('hidden');
       }
       toggleModal('modal-account', true);
     }
@@ -882,16 +1029,38 @@
       const pass = (document.getElementById('auth-pass').value || '').trim();
       const errEl = document.getElementById('auth-error');
       if (!email || !email.includes('@') || pass.length < 4) {
-        playSfx('error'); errEl.textContent = 'Enter a valid email and password (min 4 chars). / Masukkan e-mel sah dan kata laluan (min 4 aksara).'; errEl.classList.remove('hidden'); return;
+        playSfx('error');
+        errEl.textContent = 'Enter a valid email and password (min 4 chars). / Masukkan e-mel sah dan kata laluan (min 4 aksara).';
+        errEl.classList.remove('hidden');
+        return;
       }
       const accounts = getAllAccounts();
       if (accounts[email]) {
-        if (accounts[email].password !== pass) { playSfx('error'); errEl.textContent = 'Wrong password. / Kata laluan salah.'; errEl.classList.remove('hidden'); return; }
+        if (accounts[email].password !== pass) {
+          playSfx('error');
+          errEl.textContent = 'Wrong password. / Kata laluan salah.';
+          errEl.classList.remove('hidden');
+          return;
+        }
         if (name) accounts[email].name = name;
-        saveAllAccounts(accounts); loadAccountIntoState(email);
+        saveAllAccounts(accounts);
+        loadAccountIntoState(email);
+        playSfx('success');
+        floraSpeak(`Welcome back, <strong>${state.studentName}</strong>! Your unlocked package &amp; progress are active.<br/><em>Selamat kembali, ${state.studentName}! Pakej &amp; kemajuan anda aktif.</em>`, 'celebrate');
       } else {
-        accounts[email] = { name: name || email.split('@')[0], email, password: pass, packageTier: state.packageTier, xp: state.xp, missionStars: state.missionStars, receipts: state.receipts };
-        saveAllAccounts(accounts); loadAccountIntoState(email);
+        accounts[email] = {
+          name: name || email.split('@')[0],
+          email,
+          password: pass,
+          packageTier: state.packageTier,
+          xp: state.xp,
+          missionStars: state.missionStars,
+          receipts: state.receipts
+        };
+        saveAllAccounts(accounts);
+        loadAccountIntoState(email);
+        playSfx('fanfare');
+        floraSpeak(`Account created for <strong>${state.studentName}</strong>!<br/><em>Akaun berjaya didaftarkan untuk ${state.studentName}!</em>`, 'celebrate');
       }
       toggleModal('modal-account', false);
       updateHUD();
@@ -903,8 +1072,255 @@
     function logoutStudentAccount() {
       playSfx('click');
       localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
-      state.currentUserEmail = null; state.studentName = 'Guest Student'; state.packageTier = 'free'; state.xp = 0; state.missionStars = {}; state.receipts = [];
-      toggleModal('modal-account', false); updateHUD(); showScreen('menu');
+      state.currentUserEmail = null;
+      state.studentName = 'Guest Student';
+      state.packageTier = 'free';
+      state.xp = 0;
+      state.missionStars = {};
+      state.receipts = [];
+      toggleModal('modal-account', false);
+      updateHUD();
+      showScreen('menu');
+    }
+
+    function hasPackageAccessForGame(gameId) {
+      if (state.packageTier === 'mastery') return true;
+      if (state.packageTier === 'starter' && (gameId === 1 || gameId === 2)) return true;
+      return false;
+    }
+
+    function getTotalStars() {
+      return Object.values(state.missionStars).reduce((a, b) => a + b, 0);
+    }
+
+    function getGameStars(gameId) {
+      const gm = GAMES.find(g => g.id === gameId);
+      return gm.missions.reduce((sum, m) => sum + (state.missionStars[m.id] || 0), 0);
+    }
+
+    function getGameDoneCount(gameId) {
+      const gm = GAMES.find(g => g.id === gameId);
+      return gm.missions.filter(m => state.missionStars[m.id] !== undefined).length;
+    }
+
+    function recordMistake(missionId) {
+      state.missionMistakes[missionId] = (state.missionMistakes[missionId] || 0) + 1;
+    }
+
+    function getPotentialStars(missionId) {
+      const mistakes = state.missionMistakes[missionId] || 0;
+      if (mistakes === 0) return 3;
+      if (mistakes === 1) return 2;
+      if (mistakes === 2) return 1;
+      return 0;
+    }
+
+    function retryMission(missionId) {
+      playSfx('click');
+      state.missionMistakes[missionId] = 0;
+      if (missionId === 1) { state.m1Placed = {}; state.m1SelectedLabel = null; }
+      if (missionId === 2) { state.m2FlipDeck = null; state.m2FlipOpen = []; state.m2FlipMatched = []; }
+      if (missionId === 3) { state.m3PicSelected = null; state.m3PicMatched = {}; state.m3PicWrong = null; }
+      if (missionId === 4) { state.m4Answers = {}; }
+      if (missionId === 5) { state.m5StageIndex = 0; state.m5Answers = {}; }
+      if (missionId === 6) { state.m6MitosisCount = 0; state.m6FiredZones = { top: false, center: false, bottom: false }; state.m6ShotAnim = null; }
+      if (missionId === 7) { state.m7Hangman = { guessed: [], wrongCount: 0, status: 'playing' }; }
+      if (missionId === 8) { state.m8Answers = {}; }
+      if (missionId === 9) { state.m9Answers = {}; }
+      if (missionId === 10) { state.m10Crossword = {}; state.m10CrosswordChecked = false; }
+      if (missionId === 11) { state.m11Fired = { zygote: false, endosperm: false }; state.m11ShotAnim = null; state.m11ExtraCheck = null; }
+      if (missionId === 12) { state.m12Answers = {}; }
+      if (missionId === 13) { state.m13PicSelected = null; state.m13PicMatched = {}; state.m13PicWrong = null; }
+      if (missionId === 14) { state.m14FlipDeck = null; state.m14FlipOpen = []; state.m14FlipMatched = []; }
+      if (missionId === 15) { state.m15Placed = {}; }
+      if (missionId === 16) { state.m16Answers = {}; }
+      floraSpeak("Mission reset! Aim for 0 mistakes to claim 3 Stars (⭐⭐⭐).<br/><em>Misi ditetapkan semula! Sasarkan 0 kesilapan untuk 3 Bintang.</em>");
+      renderMissionWorkspace(missionId);
+    }
+
+    function handleGameNodeClick(gameId) {
+      const gm = GAMES.find(g => g.id === gameId);
+      if (!hasPackageAccessForGame(gameId)) {
+        playSfx('error');
+        const reqPackName = gm.requiredTier === 'starter' ? 'Starter Game Pack (RM 9.90)' : 'Full Mastery Pass (RM 16.90)';
+        document.getElementById('lock-modal-badge').textContent = `REQUIRES ${reqPackName.toUpperCase()}`;
+        document.getElementById('lock-modal-title').textContent = `${gm.title} is Locked`;
+        document.getElementById('lock-modal-desc').innerHTML = `
+          <strong>${gm.title}</strong> includes bilingual detail notes, target shooter games, Flip Cards &amp; Picture Match under <strong>${reqPackName}</strong>.<br/>
+          <em>Buka pakej ini untuk mendapatkan nota terperinci dwibahasa, game tembak sasaran, Kad Flip &amp; Padanan Gambar.</em>
+        `;
+        toggleModal('modal-package-lock', true);
+        return;
+      }
+      openGame(gameId, null, true);
+    }
+
+    function redeemAccessCode() {
+      const input = document.getElementById('promo-code-input');
+      const code = (input.value || '').trim().toUpperCase();
+      if (code === 'STARTER990') {
+        input.value = '';
+        setPackageTier('starter');
+        showScreen('map');
+      } else if (code === 'MASTERY16' || code === 'POLLENPRO') {
+        input.value = '';
+        setPackageTier('mastery');
+        showScreen('map');
+      } else {
+        playSfx('error');
+        floraSpeak("Invalid activation code.<br/><em>Kod pengaktifan tidak sah.</em>", 'error');
+      }
+    }
+
+    function setPackageTier(tier) {
+      state.packageTier = tier;
+      syncCurrentAccountToStorage();
+      playSfx('fanfare');
+      updateHUD();
+      if (state.screen === 'map') renderMissionHub();
+      if (state.screen === 'dashboard') renderDashboard();
+      if (state.screen === 'packages') renderPackagesScreen();
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-xp').textContent = state.xp.toLocaleString();
+      document.getElementById('hud-stars').textContent = getTotalStars();
+
+      const accNameEl = document.getElementById('hud-account-name');
+      const menuAccStatus = document.getElementById('menu-acc-status');
+      const pkgAccLabel = document.getElementById('pkg-acc-label');
+
+      if (state.currentUserEmail) {
+        accNameEl.textContent = state.studentName;
+        if (menuAccStatus) menuAccStatus.innerHTML = `Signed in as <strong>${state.studentName}</strong> (${state.currentUserEmail}) — Packages &amp; progress saved permanently.<br/><em class="text-emerald-700">Log masuk sebagai ${state.studentName} — Pakej &amp; kemajuan disimpan kekal.</em>`;
+        if (pkgAccLabel) pkgAccLabel.textContent = state.studentName;
+      } else {
+        accNameEl.innerHTML = `Guest <em class="font-normal">(Log Masuk)</em>`;
+        if (menuAccStatus) menuAccStatus.innerHTML = `Playing as <strong>Guest</strong> — Log in or register so your purchased packages (RM 9.90 / RM 16.90) &amp; dashboard progress are saved permanently.<br/><em class="text-emerald-700">Log masuk atau daftar akaun pelajar supaya pakej yang dibeli &amp; kemajuan disimpan secara kekal.</em>`;
+        if (pkgAccLabel) pkgAccLabel.innerHTML = `Guest <em class="font-normal">(Log Masuk)</em>`;
+      }
+
+      const packLabels = {
+        free: 'Free Pack (RM 0)',
+        starter: 'Starter Pack (RM 9.90)',
+        mastery: 'Full Mastery Pass'
+      };
+      document.getElementById('hud-package-name').textContent = packLabels[state.packageTier];
+
+      const hubBadge = document.getElementById('hub-pack-badge');
+      if (hubBadge) hubBadge.textContent = `Active Plan: ${packLabels[state.packageTier]}`;
+
+      const g1Tag = document.getElementById('menu-tag-g1');
+      const g2Tag = document.getElementById('menu-tag-g2');
+      const g3Tag = document.getElementById('menu-tag-g3');
+      const g4Tag = document.getElementById('menu-tag-g4');
+      if (g1Tag) {
+        const sUnlocked = hasPackageAccessForGame(1);
+        const mUnlocked = hasPackageAccessForGame(3);
+        g1Tag.textContent = sUnlocked ? '✅ UNLOCKED' : '🔒 STARTER PACK';
+        g2Tag.textContent = sUnlocked ? '✅ UNLOCKED' : '🔒 STARTER PACK';
+        g3Tag.textContent = mUnlocked ? '✅ UNLOCKED' : '🔒 MASTERY PASS';
+        g4Tag.textContent = mUnlocked ? '✅ UNLOCKED' : '🔒 MASTERY PASS';
+      }
+    }
+
+    function showScreen(screenName) {
+      playSfx('click');
+      state.screen = screenName;
+      ['menu', 'map', 'dashboard', 'notes', 'game', 'packages', 'collections'].forEach(s => {
+        document.getElementById('screen-' + s).classList.add('hidden');
+      });
+      document.getElementById('screen-' + screenName).classList.remove('hidden');
+
+      const notesToggle = document.getElementById('notes-mode-toggle');
+      if (screenName === 'notes') {
+        notesToggle.classList.remove('hidden');
+        notesToggle.classList.add('flex');
+      } else {
+        notesToggle.classList.add('hidden');
+        notesToggle.classList.remove('flex');
+      }
+
+      if (screenName === 'map') renderMissionHub();
+      if (screenName === 'dashboard') renderDashboard();
+      if (screenName === 'packages') renderPackagesScreen();
+      if (screenName === 'collections') renderCollections();
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startJourney() {
+      showScreen('map');
+    }
+
+    function renderMissionHub() {
+      const grid = document.getElementById('map-nodes-grid');
+      const node0Html = `
+        <div class="rounded-3xl border-4 border-sky-600 bg-gradient-to-b from-sky-50 to-white shadow-xl p-4 flex flex-col justify-between transition hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-700 text-white">FREE • OVERVIEW</span>
+              <span class="text-xs font-extrabold text-sky-700">6.1 – 6.5</span>
+            </div>
+            <div class="w-16 h-16 mx-auto my-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 border-4 border-amber-300 shadow flex items-center justify-center text-3xl">📘</div>
+            <h3 class="text-center font-extrabold text-base text-emerald-950 mt-2">Overview &amp; Simple Quiz</h3>
+            <p class="text-center text-[11px] font-bold text-sky-700 italic mb-3">Ringkasan Bab &amp; Kuiz Ringkas</p>
+            <div class="bg-sky-100/70 p-2.5 rounded-xl border border-sky-200 text-[11px] text-sky-950 space-y-1 font-bold">
+              <div>✓ 6.1 Flower <em class="font-normal">(Bunga)</em></div>
+              <div>✓ 6.2 Pollen &amp; Sac <em class="font-normal">(Debunga)</em></div>
+              <div>✓ 6.3 Pollination <em class="font-normal">(Pendebungaan)</em></div>
+              <div>✓ 6.4–6.5 Seed &amp; Fruit <em class="font-normal">(Biji)</em></div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button onclick="openNotesModule(1, 'notes')" class="btn-sky w-full py-2.5 rounded-xl text-xs font-extrabold">📖 OPEN <em class="font-normal">(Buka)</em></button>
+          </div>
+        </div>
+      `;
+
+      const gameNodesHtml = GAMES.map(gm => {
+        const packOk = hasPackageAccessForGame(gm.id);
+        const done = getGameDoneCount(gm.id);
+        const stars = getGameStars(gm.id);
+
+        const statusBadge = packOk
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-green-700 text-white">${done === 4 ? 'PLAYED ✓' : 'UNLOCKED'}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-800 text-white">🔒 ${gm.requiredTier === 'starter' ? 'STARTER PACK' : 'MASTERY PASS'}</span>`;
+
+        const btnHtml = packOk
+          ? `<button onclick="openGame(${gm.id}, null, true)" class="btn-leaf w-full py-2.5 rounded-xl text-xs font-extrabold">🎮 PLAY <em class="font-normal">(Main ${done}/4)</em></button>`
+          : `<button onclick="handleGameNodeClick(${gm.id})" class="btn-wood w-full py-2.5 rounded-xl text-xs font-extrabold">🔓 UNLOCK <em class="font-normal">(Buka)</em></button>`;
+
+        return `
+          <div class="rounded-3xl border-4 ${packOk ? 'border-emerald-700 bg-white shadow-xl' : 'border-gray-400 bg-gray-100/95'} p-4 flex flex-col justify-between transition hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                ${statusBadge}
+                <span class="text-xs font-extrabold text-amber-600">${stars}/12 ⭐</span>
+              </div>
+              <div class="w-16 h-16 mx-auto my-2 rounded-full bg-gradient-to-br ${packOk ? gm.color : 'from-gray-400 to-gray-500'} border-4 border-amber-300 shadow flex items-center justify-center text-3xl text-white">
+                ${packOk ? gm.icon : '🔒'}
+              </div>
+              <h3 class="text-center font-extrabold text-base text-emerald-950 mt-2">${gm.title}</h3>
+              <p class="text-center text-[11px] font-bold text-emerald-700 mb-3">Chapter ${gm.code}: ${gm.subtitle}</p>
+              <div class="bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-200 text-[11px] space-y-1">
+                ${gm.missions.map((m, i) => {
+                  const s = state.missionStars[m.id];
+                  return `
+                    <div class="flex items-center justify-between font-bold text-emerald-950">
+                      <span class="truncate pr-1">${i + 1}. ${m.title}</span>
+                      <span>${s !== undefined ? '⭐'.repeat(s) + '☆'.repeat(3 - s) : '⚪'}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="mt-4">${btnHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = node0Html + gameNodesHtml;
     }
 
     let active3DAnimId = null;
@@ -1171,481 +1587,6 @@
       }
     };
 
-    function initiateCheckout(tier) {
-      playSfx('click'); state.pendingCheckoutTier = tier;
-      document.getElementById('pay-error-msg').classList.add('hidden');
-      if (state.currentUserEmail) {
-        document.getElementById('pay-buyer-name').value = state.studentName;
-        document.getElementById('pay-buyer-email').value = state.currentUserEmail;
-      }
-      if (tier === 'starter') {
-        document.getElementById('checkout-pkg-title').textContent = 'Starter Game Pack';
-        document.getElementById('checkout-pkg-price').textContent = 'RM 9.90';
-        document.getElementById('checkout-pkg-items').textContent = 'Unlocks Detail Notes + Game 1 & Game 2.';
-      } else {
-        const isUpgrade = state.packageTier === 'starter';
-        document.getElementById('checkout-pkg-title').textContent = isUpgrade ? 'Upgrade: Full Mastery Pass' : 'Full Mastery Pass';
-        document.getElementById('checkout-pkg-price').textContent = isUpgrade ? 'RM 7.00' : 'RM 16.90';
-        document.getElementById('checkout-pkg-items').textContent = 'Unlocks All Detail Notes + Game 1–4 + Certificate.';
-      }
-      switchPaymentMethod(state.paymentMethod || 'qr');
-      toggleModal('modal-checkout', true);
-    }
-
-    function switchPaymentMethod(method) {
-      playSfx('click'); state.paymentMethod = method;
-      ['qr', 'ewallet'].forEach(m => {
-        const tab = document.getElementById(`tab-pay-${m}`);
-        const panel = document.getElementById(`panel-pay-${m}`);
-        if (m === method) {
-          tab.className = m === 'qr' ? 'py-2.5 rounded-xl border-2 bg-pink-600 text-white border-pink-900' : 'py-2.5 rounded-xl border-2 bg-sky-600 text-white border-sky-900';
-          panel.classList.remove('hidden');
-        } else {
-          tab.className = 'py-2.5 rounded-xl border-2 bg-white text-emerald-950 border-emerald-300';
-          panel.classList.add('hidden');
-        }
-      });
-    }
-
-    function confirmPayment() {
-      const buyer = (document.getElementById('pay-buyer-name').value || '').trim();
-      const email = (document.getElementById('pay-buyer-email').value || '').trim().toLowerCase();
-      const errEl = document.getElementById('pay-error-msg');
-      if (!buyer || !email || !email.includes('@')) {
-        playSfx('error'); errEl.textContent = 'Enter Student Name and valid Email. / Masukkan nama dan e-mel sah.'; errEl.classList.remove('hidden'); return;
-      }
-      let methodDesc = '';
-      if (state.paymentMethod === 'qr') {
-        const ref = (document.getElementById('pay-qr-ref').value || '').trim();
-        if (ref.length < 4) { playSfx('error'); errEl.textContent = 'Enter DuitNow QR Reference No. / Masukkan no. rujukan QR.'; errEl.classList.remove('hidden'); return; }
-        methodDesc = `DuitNow QR (${ref})`;
-      } else {
-        const provider = document.getElementById('pay-ewallet-provider').value;
-        const phone = (document.getElementById('pay-ewallet-phone').value || '').trim();
-        const ref = (document.getElementById('pay-ewallet-ref').value || '').trim();
-        if (phone.length < 8 || ref.length < 4) { playSfx('error'); errEl.textContent = 'Enter E-Wallet mobile & Transaction ID.'; errEl.classList.remove('hidden'); return; }
-        methodDesc = `${provider} (${phone} • ${ref})`;
-      }
-
-      const targetTier = state.pendingCheckoutTier || 'mastery';
-      const isUpgrade = targetTier === 'mastery' && state.packageTier === 'starter';
-      const amount = targetTier === 'starter' ? 'RM 9.90' : (isUpgrade ? 'RM 7.00' : 'RM 16.90');
-      const pkgLabel = targetTier === 'starter' ? 'Starter Game Pack' : 'Full Mastery Pass';
-
-      const accounts = getAllAccounts();
-      if (!accounts[email]) {
-        accounts[email] = { name: buyer, email, password: 'spm' + Math.floor(1000 + Math.random() * 9000), packageTier: targetTier, xp: state.xp, missionStars: state.missionStars, receipts: [] };
-      }
-      state.currentUserEmail = email; state.studentName = buyer;
-      localStorage.setItem(STORAGE_CURRENT_USER_KEY, email);
-
-      state.receipts.unshift({ id: 'PP-' + Math.floor(100000 + Math.random() * 900000), date: new Date().toLocaleString('en-MY'), pkg: pkgLabel, amount, method: methodDesc, buyer, email });
-      state.packageTier = targetTier;
-      syncCurrentAccountToStorage();
-      errEl.classList.add('hidden');
-      toggleModal('modal-checkout', false);
-      updateHUD(); renderPackagesScreen();
-    }
-
-    function sendReceiptToEmail(idx) {
-      const r = state.receipts[idx];
-      if (!r) return;
-      playSfx('click');
-      const subject = encodeURIComponent(`Pollen Patrol Receipt (${r.id}) - ${r.pkg}`);
-      const body = encodeURIComponent(`Receipt: ${r.id}\nDate: ${r.date}\nStudent: ${r.buyer}\nEmail: ${r.email}\nPackage: ${r.pkg} (${r.amount})\nMethod: ${r.method}`);
-      window.open(`mailto:${r.email}?subject=${subject}&body=${body}`, '_blank');
-    }
-
-    function renderDashboard() {
-      const totalStars = Object.values(state.missionStars).reduce((a, b) => a + b, 0);
-      const overallPct = Math.round((totalStars / 48) * 100);
-      document.getElementById('dash-student-title').textContent = state.studentName;
-      document.getElementById('dash-overall-pct').textContent = `${overallPct}%`;
-      document.getElementById('dash-stars-val').textContent = `${totalStars} / 48 ⭐`;
-      document.getElementById('dash-xp-val').textContent = `${state.xp.toLocaleString()} XP`;
-      document.getElementById('dash-rank-val').textContent = `Rank: ${totalStars === 48 ? 'Grand Master' : totalStars >= 24 ? 'Flora Specialist' : 'Cadet Sprout'}`;
-      const packNames = { free: 'Free Pack (RM 0)', starter: 'Starter Pack (RM 9.90)', mastery: 'Full Mastery Pass (RM 16.90)' };
-      document.getElementById('dash-pack-val').textContent = packNames[state.packageTier];
-
-      const chapters = [
-        { gid: 1, label: '6.1 Structure of a Flower <em class="font-normal">(Struktur Bunga)</em>' },
-        { gid: 2, label: '6.2 Pollen & Embryo Sac <em class="font-normal">(Debunga & Pundi Embrio)</em>' },
-        { gid: 3, label: '6.3 Pollination & Double Fertilisation <em class="font-normal">(Pendebungaan & Persenyawaan Ganda Dua)</em>' },
-        { gid: 4, label: '6.4 & 6.5 Seeds, Fruits & Survival <em class="font-normal">(Biji Benih, Buah & Kemandirian)</em>' }
-      ];
-      document.getElementById('dash-chapter-bars').innerHTML = chapters.map(c => {
-        const gm = GAMES.find(g => g.id === c.gid);
-        const gStars = gm.missions.reduce((s, m) => s + (state.missionStars[m.id] || 0), 0);
-        const pct = Math.round((gStars / 12) * 100);
-        return `<div><div class="flex justify-between text-xs sm:text-sm font-extrabold mb-1"><span>${c.label}</span><span>${pct}% (${gStars}/12 ⭐)</span></div><div class="w-full h-3.5 bg-emerald-100 rounded-full overflow-hidden border border-emerald-300"><div class="h-full bg-gradient-to-r from-emerald-500 to-amber-400" style="width:${pct}%"></div></div></div>`;
-      }).join('');
-
-      const achList = [
-        { title: 'First Step <em class="text-xs font-normal">(Langkah Pertama)</em>', desc: 'Complete any mission / Lengkapkan mana-mana misi', unlocked: totalStars >= 1, icon: '🌱' },
-        { title: 'Flip & Match Ace <em class="text-xs font-normal">(Pakar Kad & Padanan)</em>', desc: 'Play Flip Card or Picture Match / Main Kad Flip atau Padanan Gambar', unlocked: !!(state.missionStars[2] || state.missionStars[3] || state.missionStars[13] || state.missionStars[14]), icon: '🃏' },
-        { title: 'Target Shooter <em class="text-xs font-normal">(Penembak Sasaran)</em>', desc: 'Fire nuclei or gametes at targets / Tembak nukleus atau gamet ke sasaran', unlocked: !!(state.missionStars[6] || state.missionStars[11]), icon: '🎯' },
-        { title: '48-Star Legend <em class="text-xs font-normal">(Lagenda 48 Bintang)</em>', desc: 'Earn 48/48 Stars / Capai 48/48 Bintang', unlocked: totalStars === 48, icon: '👑' }
-      ];
-      document.getElementById('dash-achievements-grid').innerHTML = achList.map(a => `<div class="p-3.5 rounded-2xl border-2 ${a.unlocked ? 'bg-white border-amber-400' : 'bg-gray-100 border-gray-300 opacity-65'}"><div class="text-2xl">${a.unlocked ? a.icon : '🔒'}</div><div class="font-extrabold text-sm mt-1">${a.title}</div><div class="text-xs text-emerald-700">${a.desc}</div></div>`).join('');
-    }
-  </script>
-  <!-- ==========================================
-       JAVASCRIPT PART 2/2: SHOOTER GAMES (MISSION 6 & 11), 3D FLIP, PICTURE MATCH & BILINGUAL ITALIC
-  =========================================== -->
-  <script>
-    let audioCtx = null;
-    function playSfx(type) {
-      if (!state.soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === 'click') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.06);
-          osc.start(now); osc.stop(now + 0.06);
-        } else if (type === 'shoot') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(720, now);
-          osc.frequency.exponentialRampToValueAtTime(280, now + 0.16);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.16);
-          osc.start(now); osc.stop(now + 0.16);
-        } else if (type === 'success') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          osc.frequency.setValueAtTime(783.99, now + 0.16);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.32);
-          osc.start(now); osc.stop(now + 0.32);
-        } else if (type === 'error') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(210, now);
-          osc.frequency.linearRampToValueAtTime(140, now + 0.24);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.24);
-          osc.start(now); osc.stop(now + 0.24);
-        } else if (type === 'fanfare') {
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.type = 'triangle';
-            o.connect(g); g.connect(audioCtx.destination);
-            o.frequency.setValueAtTime(freq, now + idx * 0.09);
-            g.gain.setValueAtTime(0.18, now + idx * 0.09);
-            g.gain.linearRampToValueAtTime(0.01, now + idx * 0.09 + 0.25);
-            o.start(now + idx * 0.09);
-            o.stop(now + idx * 0.09 + 0.25);
-          });
-        }
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      state.soundEnabled = !state.soundEnabled;
-      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
-      if (state.soundEnabled) playSfx('click');
-    }
-
-    function toggleModal(id, show) {
-      playSfx('click');
-      const el = document.getElementById(id);
-      if (show) el.classList.remove('hidden');
-      else el.classList.add('hidden');
-    }
-
-    const SPM_TIPS = [
-      "Bisexual flowers (lily) have both stamen & carpel.<br/><em>Bunga biseksual (lili) mempunyai kedua-dua stamen &amp; karpel.</em>",
-      "Pollen = Meiosis (2n → 4n tetrad) + 1x Mitosis.<br/><em>Debunga = Meiosis (2n → tetrad 4n) + 1x Mitosis.</em>",
-      "80% pollination is Biotic; 20% is Abiotic.<br/><em>80% pendebungaan ialah Biotik; 20% ialah Abiotik.</em>",
-      "Double fertilisation = Zygote (2n) + Endosperm (3n).<br/><em>Persenyawaan ganda dua = Zigot (2n) + Endosperma (3n).</em>"
-    ];
-
-    function floraSpeak(msg, mood = 'happy') {
-      const bubble = document.getElementById('flora-bubble');
-      const textEl = document.getElementById('flora-message');
-      const eyeL = document.getElementById('flora-eye-l');
-      const eyeR = document.getElementById('flora-eye-r');
-      textEl.innerHTML = msg;
-
-      bubble.classList.remove('border-emerald-600', 'border-amber-500', 'border-red-500');
-      if (mood === 'error') {
-        bubble.classList.add('border-red-500');
-        eyeL.setAttribute('fill', '#f87171');
-        eyeR.setAttribute('fill', '#f87171');
-      } else if (mood === 'celebrate') {
-        bubble.classList.add('border-amber-500');
-        eyeL.setAttribute('fill', '#facc15');
-        eyeR.setAttribute('fill', '#facc15');
-      } else {
-        bubble.classList.add('border-emerald-600');
-        eyeL.setAttribute('fill', '#34d399');
-        eyeR.setAttribute('fill', '#34d399');
-      }
-    }
-
-    function giveRandomTip() {
-      playSfx('click');
-      floraSpeak(SPM_TIPS[Math.floor(Math.random() * SPM_TIPS.length)], 'celebrate');
-    }
-
-    /* =========================================================================
-       PACKAGE, STAR RATING & FREE FLOW HELPERS
-       ========================================================================= */
-    function hasPackageAccessForGame(gameId) {
-      if (state.packageTier === 'mastery') return true;
-      if (state.packageTier === 'starter' && (gameId === 1 || gameId === 2)) return true;
-      return false;
-    }
-
-    function getTotalStars() {
-      return Object.values(state.missionStars).reduce((a, b) => a + b, 0);
-    }
-
-    function getGameStars(gameId) {
-      const gm = GAMES.find(g => g.id === gameId);
-      return gm.missions.reduce((sum, m) => sum + (state.missionStars[m.id] || 0), 0);
-    }
-
-    function getGameDoneCount(gameId) {
-      const gm = GAMES.find(g => g.id === gameId);
-      return gm.missions.filter(m => state.missionStars[m.id] !== undefined).length;
-    }
-
-    function recordMistake(missionId) {
-      state.missionMistakes[missionId] = (state.missionMistakes[missionId] || 0) + 1;
-    }
-
-    function getPotentialStars(missionId) {
-      const mistakes = state.missionMistakes[missionId] || 0;
-      if (mistakes === 0) return 3;
-      if (mistakes === 1) return 2;
-      if (mistakes === 2) return 1;
-      return 0;
-    }
-
-    function retryMission(missionId) {
-      playSfx('click');
-      state.missionMistakes[missionId] = 0;
-      if (missionId === 1) { state.m1Placed = {}; state.m1SelectedLabel = null; }
-      if (missionId === 2) { state.m2FlipDeck = null; state.m2FlipOpen = []; state.m2FlipMatched = []; }
-      if (missionId === 3) { state.m3PicSelected = null; state.m3PicMatched = {}; state.m3PicWrong = null; }
-      if (missionId === 4) { state.m4Answers = {}; }
-      if (missionId === 5) { state.m5StageIndex = 0; state.m5Answers = {}; }
-      if (missionId === 6) { state.m6MitosisCount = 0; state.m6FiredZones = { top: false, center: false, bottom: false }; state.m6ShotAnim = null; }
-      if (missionId === 7) { state.m7Hangman = { guessed: [], wrongCount: 0, status: 'playing' }; }
-      if (missionId === 8) { state.m8Answers = {}; }
-      if (missionId === 9) { state.m9Answers = {}; }
-      if (missionId === 10) { state.m10Crossword = {}; state.m10CrosswordChecked = false; }
-      if (missionId === 11) { state.m11Fired = { zygote: false, endosperm: false }; state.m11ShotAnim = null; state.m11ExtraCheck = null; }
-      if (missionId === 12) { state.m12Answers = {}; }
-      if (missionId === 13) { state.m13PicSelected = null; state.m13PicMatched = {}; state.m13PicWrong = null; }
-      if (missionId === 14) { state.m14FlipDeck = null; state.m14FlipOpen = []; state.m14FlipMatched = []; }
-      if (missionId === 15) { state.m15Placed = {}; }
-      if (missionId === 16) { state.m16Answers = {}; }
-      floraSpeak("Mission reset! Aim for 0 mistakes to claim 3 Stars (⭐⭐⭐).<br/><em>Misi ditetapkan semula! Sasarkan 0 kesilapan untuk 3 Bintang.</em>");
-      renderMissionWorkspace(missionId);
-    }
-
-    function handleGameNodeClick(gameId) {
-      const gm = GAMES.find(g => g.id === gameId);
-      if (!hasPackageAccessForGame(gameId)) {
-        playSfx('error');
-        const reqPackName = gm.requiredTier === 'starter' ? 'Starter Game Pack (RM 9.90)' : 'Full Mastery Pass (RM 16.90)';
-        document.getElementById('lock-modal-badge').textContent = `REQUIRES ${reqPackName.toUpperCase()}`;
-        document.getElementById('lock-modal-title').textContent = `${gm.title} is Locked`;
-        document.getElementById('lock-modal-desc').innerHTML = `
-          <strong>${gm.title}</strong> includes bilingual detail notes, target shooter games, Flip Cards &amp; Picture Match under <strong>${reqPackName}</strong>.<br/>
-          <em>Buka pakej ini untuk mendapatkan nota terperinci dwibahasa, game tembak sasaran, Kad Flip &amp; Padanan Gambar.</em>
-        `;
-        toggleModal('modal-package-lock', true);
-        return;
-      }
-      openGame(gameId, null, true);
-    }
-
-    function redeemAccessCode() {
-      const input = document.getElementById('promo-code-input');
-      const code = (input.value || '').trim().toUpperCase();
-      if (code === 'STARTER990') {
-        input.value = '';
-        setPackageTier('starter');
-        showScreen('map');
-      } else if (code === 'MASTERY16' || code === 'POLLENPRO') {
-        input.value = '';
-        setPackageTier('mastery');
-        showScreen('map');
-      } else {
-        playSfx('error');
-        floraSpeak("Invalid activation code.<br/><em>Kod pengaktifan tidak sah.</em>", 'error');
-      }
-    }
-
-    function setPackageTier(tier) {
-      state.packageTier = tier;
-      syncCurrentAccountToStorage();
-      playSfx('fanfare');
-      updateHUD();
-      if (state.screen === 'map') renderMissionHub();
-      if (state.screen === 'dashboard') renderDashboard();
-      if (state.screen === 'packages') renderPackagesScreen();
-    }
-
-    function updateHUD() {
-      document.getElementById('hud-xp').textContent = state.xp.toLocaleString();
-      document.getElementById('hud-stars').textContent = getTotalStars();
-
-      const accNameEl = document.getElementById('hud-account-name');
-      const menuAccStatus = document.getElementById('menu-acc-status');
-      const pkgAccLabel = document.getElementById('pkg-acc-label');
-
-      if (state.currentUserEmail) {
-        accNameEl.textContent = state.studentName;
-        if (menuAccStatus) menuAccStatus.innerHTML = `Signed in as <strong>${state.studentName}</strong> (${state.currentUserEmail}) — Packages &amp; progress saved permanently.<br/><em class="text-emerald-700">Log masuk sebagai ${state.studentName} — Pakej &amp; kemajuan disimpan kekal.</em>`;
-        if (pkgAccLabel) pkgAccLabel.textContent = state.studentName;
-      } else {
-        accNameEl.innerHTML = `Guest <em class="font-normal">(Log Masuk)</em>`;
-        if (menuAccStatus) menuAccStatus.innerHTML = `Playing as <strong>Guest</strong> — Log in or register so your purchased packages (RM 9.90 / RM 16.90) &amp; dashboard progress are saved permanently.<br/><em class="text-emerald-700">Log masuk atau daftar akaun pelajar supaya pakej yang dibeli &amp; kemajuan disimpan secara kekal.</em>`;
-        if (pkgAccLabel) pkgAccLabel.innerHTML = `Guest <em class="font-normal">(Log Masuk)</em>`;
-      }
-
-      const packLabels = {
-        free: 'Free Pack (RM 0)',
-        starter: 'Starter Pack (RM 9.90)',
-        mastery: 'Full Mastery Pass'
-      };
-      document.getElementById('hud-package-name').textContent = packLabels[state.packageTier];
-
-      const hubBadge = document.getElementById('hub-pack-badge');
-      if (hubBadge) hubBadge.textContent = `Active Plan: ${packLabels[state.packageTier]}`;
-
-      const g1Tag = document.getElementById('menu-tag-g1');
-      const g2Tag = document.getElementById('menu-tag-g2');
-      const g3Tag = document.getElementById('menu-tag-g3');
-      const g4Tag = document.getElementById('menu-tag-g4');
-      if (g1Tag) {
-        const sUnlocked = hasPackageAccessForGame(1);
-        const mUnlocked = hasPackageAccessForGame(3);
-        g1Tag.textContent = sUnlocked ? '✅ UNLOCKED' : '🔒 STARTER PACK';
-        g2Tag.textContent = sUnlocked ? '✅ UNLOCKED' : '🔒 STARTER PACK';
-        g3Tag.textContent = mUnlocked ? '✅ UNLOCKED' : '🔒 MASTERY PASS';
-        g4Tag.textContent = mUnlocked ? '✅ UNLOCKED' : '🔒 MASTERY PASS';
-      }
-    }
-
-    function showScreen(screenName) {
-      playSfx('click');
-      state.screen = screenName;
-      ['menu', 'map', 'dashboard', 'notes', 'game', 'packages', 'collections'].forEach(s => {
-        document.getElementById('screen-' + s).classList.add('hidden');
-      });
-      document.getElementById('screen-' + screenName).classList.remove('hidden');
-
-      const notesToggle = document.getElementById('notes-mode-toggle');
-      if (screenName === 'notes') {
-        notesToggle.classList.remove('hidden');
-        notesToggle.classList.add('flex');
-      } else {
-        notesToggle.classList.add('hidden');
-        notesToggle.classList.remove('flex');
-      }
-
-      if (screenName === 'map') renderMissionHub();
-      if (screenName === 'dashboard') renderDashboard();
-      if (screenName === 'packages') renderPackagesScreen();
-      if (screenName === 'collections') renderCollections();
-      updateHUD();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function startJourney() {
-      showScreen('map');
-    }
-
-    /* =========================================================================
-       MISSION HUB RENDERER
-       ========================================================================= */
-    function renderMissionHub() {
-      const grid = document.getElementById('map-nodes-grid');
-      const node0Html = `
-        <div class="rounded-3xl border-4 border-sky-600 bg-gradient-to-b from-sky-50 to-white shadow-xl p-4 flex flex-col justify-between transition hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-700 text-white">FREE • OVERVIEW</span>
-              <span class="text-xs font-extrabold text-sky-700">6.1 – 6.5</span>
-            </div>
-            <div class="w-16 h-16 mx-auto my-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 border-4 border-amber-300 shadow flex items-center justify-center text-3xl">📘</div>
-            <h3 class="text-center font-extrabold text-base text-emerald-950 mt-2">Overview &amp; Simple Quiz</h3>
-            <p class="text-center text-[11px] font-bold text-sky-700 italic mb-3">Ringkasan Bab &amp; Kuiz Ringkas</p>
-            <div class="bg-sky-100/70 p-2.5 rounded-xl border border-sky-200 text-[11px] text-sky-950 space-y-1 font-bold">
-              <div>✓ 6.1 Flower <em class="font-normal">(Bunga)</em></div>
-              <div>✓ 6.2 Pollen &amp; Sac <em class="font-normal">(Debunga)</em></div>
-              <div>✓ 6.3 Pollination <em class="font-normal">(Pendebungaan)</em></div>
-              <div>✓ 6.4–6.5 Seed &amp; Fruit <em class="font-normal">(Biji)</em></div>
-            </div>
-          </div>
-          <div class="mt-4">
-            <button onclick="openNotesModule(1, 'notes')" class="btn-sky w-full py-2.5 rounded-xl text-xs font-extrabold">📖 OPEN <em class="font-normal">(Buka)</em></button>
-          </div>
-        </div>
-      `;
-
-      const gameNodesHtml = GAMES.map(gm => {
-        const packOk = hasPackageAccessForGame(gm.id);
-        const done = getGameDoneCount(gm.id);
-        const stars = getGameStars(gm.id);
-
-        const statusBadge = packOk
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-green-700 text-white">${done === 4 ? 'PLAYED ✓' : 'UNLOCKED'}</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-800 text-white">🔒 ${gm.requiredTier === 'starter' ? 'STARTER PACK' : 'MASTERY PASS'}</span>`;
-
-        const btnHtml = packOk
-          ? `<button onclick="openGame(${gm.id}, null, true)" class="btn-leaf w-full py-2.5 rounded-xl text-xs font-extrabold">🎮 PLAY <em class="font-normal">(Main ${done}/4)</em></button>`
-          : `<button onclick="handleGameNodeClick(${gm.id})" class="btn-wood w-full py-2.5 rounded-xl text-xs font-extrabold">🔓 UNLOCK <em class="font-normal">(Buka)</em></button>`;
-
-        return `
-          <div class="rounded-3xl border-4 ${packOk ? 'border-emerald-700 bg-white shadow-xl' : 'border-gray-400 bg-gray-100/95'} p-4 flex flex-col justify-between transition hover:-translate-y-1">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                ${statusBadge}
-                <span class="text-xs font-extrabold text-amber-600">${stars}/12 ⭐</span>
-              </div>
-              <div class="w-16 h-16 mx-auto my-2 rounded-full bg-gradient-to-br ${packOk ? gm.color : 'from-gray-400 to-gray-500'} border-4 border-amber-300 shadow flex items-center justify-center text-3xl text-white">
-                ${packOk ? gm.icon : '🔒'}
-              </div>
-              <h3 class="text-center font-extrabold text-base text-emerald-950 mt-2">${gm.title}</h3>
-              <p class="text-center text-[11px] font-bold text-emerald-700 mb-3">Chapter ${gm.code}: ${gm.subtitle}</p>
-              <div class="bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-200 text-[11px] space-y-1">
-                ${gm.missions.map((m, i) => {
-                  const s = state.missionStars[m.id];
-                  return `
-                    <div class="flex items-center justify-between font-bold text-emerald-950">
-                      <span class="truncate pr-1">${i + 1}. ${m.title}</span>
-                      <span>${s !== undefined ? '⭐'.repeat(s) + '☆'.repeat(3 - s) : '⚪'}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-            <div class="mt-4">${btnHtml}</div>
-          </div>
-        `;
-      }).join('');
-
-      grid.innerHTML = node0Html + gameNodesHtml;
-    }
-
-    /* =========================================================================
-       FREE OVERVIEW & SIMPLE QUIZ MODULE
-       ========================================================================= */
     function openNotesModule(subtopicId, mode = null) {
       state.currentNoteSubtopic = subtopicId;
       if (mode) state.notesMode = mode;
@@ -1764,9 +1705,129 @@
       renderNotesContent();
     }
 
-    /* =========================================================================
-       PACKAGES & RECEIPTS SCREEN
-       ========================================================================= */
+    function initiateCheckout(tier) {
+      playSfx('click');
+      state.pendingCheckoutTier = tier;
+      document.getElementById('pay-error-msg').classList.add('hidden');
+      const accounts = getAllAccounts();
+      if (state.currentUserEmail && accounts[state.currentUserEmail]) {
+        document.getElementById('pay-buyer-name').value = state.studentName;
+        document.getElementById('pay-buyer-email').value = state.currentUserEmail;
+        document.getElementById('pay-buyer-pass').value = accounts[state.currentUserEmail].password || '';
+      }
+      if (tier === 'starter') {
+        document.getElementById('checkout-pkg-title').textContent = 'Starter Game Pack';
+        document.getElementById('checkout-pkg-price').textContent = 'RM 9.90';
+        document.getElementById('checkout-pkg-items').textContent = 'Unlocks Detail Notes + Game 1 & Game 2 permanently on your account.';
+      } else {
+        const isUpgrade = state.packageTier === 'starter';
+        document.getElementById('checkout-pkg-title').textContent = isUpgrade ? 'Upgrade: Full Mastery Pass' : 'Full Mastery Pass';
+        document.getElementById('checkout-pkg-price').textContent = isUpgrade ? 'RM 7.00' : 'RM 16.90';
+        document.getElementById('checkout-pkg-items').textContent = 'Unlocks All Detail Notes + Game 1–4 + Certificate permanently on your account.';
+      }
+      switchPaymentMethod(state.paymentMethod || 'qr');
+      toggleModal('modal-checkout', true);
+    }
+
+    function switchPaymentMethod(method) {
+      playSfx('click');
+      state.paymentMethod = method;
+      ['qr', 'ewallet'].forEach(m => {
+        const tab = document.getElementById(`tab-pay-${m}`);
+        const panel = document.getElementById(`panel-pay-${m}`);
+        if (m === method) {
+          tab.className = m === 'qr' ? 'py-2.5 rounded-xl border-2 bg-pink-600 text-white border-pink-900' : 'py-2.5 rounded-xl border-2 bg-sky-600 text-white border-sky-900';
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = 'py-2.5 rounded-xl border-2 bg-white text-emerald-950 border-emerald-300';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function confirmPayment() {
+      const buyer = (document.getElementById('pay-buyer-name').value || '').trim();
+      const email = (document.getElementById('pay-buyer-email').value || '').trim().toLowerCase();
+      const pass = (document.getElementById('pay-buyer-pass').value || '').trim();
+      const errEl = document.getElementById('pay-error-msg');
+
+      if (!buyer || !email || !email.includes('@') || pass.length < 4) {
+        playSfx('error');
+        errEl.textContent = 'Enter Name, valid Email, and Password (min 4 chars). / Masukkan Nama, E-mel sah, dan Kata Laluan (min 4 aksara).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      let methodDesc = '';
+      if (state.paymentMethod === 'qr') {
+        const ref = (document.getElementById('pay-qr-ref').value || '').trim();
+        if (ref.length < 4) {
+          playSfx('error');
+          errEl.textContent = 'Enter DuitNow QR Reference No. / Masukkan No. Rujukan DuitNow QR.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        methodDesc = `DuitNow QR (Ref: ${ref})`;
+      } else {
+        const provider = document.getElementById('pay-ewallet-provider').value;
+        const phone = (document.getElementById('pay-ewallet-phone').value || '').trim();
+        const ref = (document.getElementById('pay-ewallet-ref').value || '').trim();
+        if (phone.length < 8 || ref.length < 4) {
+          playSfx('error');
+          errEl.textContent = 'Enter E-Wallet mobile & Transaction ID. / Masukkan no. telefon & ID transaksi E-Wallet.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        methodDesc = `${provider} (${phone} • Ref: ${ref})`;
+      }
+
+      const targetTier = state.pendingCheckoutTier || 'mastery';
+      const isUpgrade = targetTier === 'mastery' && state.packageTier === 'starter';
+      const amount = targetTier === 'starter' ? 'RM 9.90' : (isUpgrade ? 'RM 7.00' : 'RM 16.90');
+      const pkgLabel = targetTier === 'starter' ? 'Starter Game Pack' : 'Full Mastery Pass';
+
+      const accounts = getAllAccounts();
+      const existing = accounts[email] || {};
+      accounts[email] = {
+        name: buyer,
+        email,
+        password: pass,
+        packageTier: targetTier,
+        xp: existing.xp || state.xp,
+        missionStars: existing.missionStars || state.missionStars,
+        receipts: existing.receipts || state.receipts
+      };
+      saveAllAccounts(accounts);
+      loadAccountIntoState(email);
+
+      state.receipts.unshift({
+        id: 'PP-' + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleString('en-MY'),
+        pkg: pkgLabel,
+        amount,
+        method: methodDesc,
+        buyer,
+        email
+      });
+      state.packageTier = targetTier;
+      syncCurrentAccountToStorage();
+
+      errEl.classList.add('hidden');
+      toggleModal('modal-checkout', false);
+      updateHUD();
+      renderPackagesScreen();
+      floraSpeak(`🎉 Payment saved to <strong>${email}</strong>! Log in anytime with your email &amp; password without paying again.<br/><em>Bayaran disimpan pada akaun ${email}! Log masuk bila-bila masa tanpa bayar semula.</em>`, 'celebrate');
+    }
+
+    function sendReceiptToEmail(idx) {
+      const r = state.receipts[idx];
+      if (!r) return;
+      playSfx('click');
+      const subject = encodeURIComponent(`Pollen Patrol Receipt (${r.id}) - ${r.pkg}`);
+      const body = encodeURIComponent(`Receipt: ${r.id}\nDate: ${r.date}\nStudent: ${r.buyer}\nEmail: ${r.email}\nPackage: ${r.pkg} (${r.amount})\nMethod: ${r.method}`);
+      window.open(`mailto:${r.email}?subject=${subject}&body=${body}`, '_blank');
+    }
+
     function renderPackagesScreen() {
       const tier = state.packageTier;
       const starterWrap = document.getElementById('pkg-btn-starter-wrap');
@@ -1811,9 +1872,39 @@
       }
     }
 
-    /* =========================================================================
-       PAID GAME DETAIL BRIEFING + 16 MISSIONS
-       ========================================================================= */
+    function renderDashboard() {
+      const totalStars = getTotalStars();
+      const overallPct = Math.round((totalStars / 48) * 100);
+      document.getElementById('dash-student-title').textContent = state.studentName;
+      document.getElementById('dash-overall-pct').textContent = `${overallPct}%`;
+      document.getElementById('dash-stars-val').textContent = `${totalStars} / 48 ⭐`;
+      document.getElementById('dash-xp-val').textContent = `${state.xp.toLocaleString()} XP`;
+      document.getElementById('dash-rank-val').textContent = `Rank: ${totalStars === 48 ? 'Grand Master' : totalStars >= 24 ? 'Flora Specialist' : 'Cadet Sprout'}`;
+      const packNames = { free: 'Free Pack (RM 0)', starter: 'Starter Pack (RM 9.90)', mastery: 'Full Mastery Pass (RM 16.90)' };
+      document.getElementById('dash-pack-val').textContent = packNames[state.packageTier];
+
+      const chapters = [
+        { gid: 1, label: '6.1 Structure of a Flower <em class="font-normal">(Struktur Bunga)</em>' },
+        { gid: 2, label: '6.2 Pollen & Embryo Sac <em class="font-normal">(Debunga & Pundi Embrio)</em>' },
+        { gid: 3, label: '6.3 Pollination & Double Fertilisation <em class="font-normal">(Pendebungaan & Persenyawaan Ganda Dua)</em>' },
+        { gid: 4, label: '6.4 & 6.5 Seeds, Fruits & Survival <em class="font-normal">(Biji Benih, Buah & Kemandirian)</em>' }
+      ];
+      document.getElementById('dash-chapter-bars').innerHTML = chapters.map(c => {
+        const gm = GAMES.find(g => g.id === c.gid);
+        const gStars = gm.missions.reduce((s, m) => s + (state.missionStars[m.id] || 0), 0);
+        const pct = Math.round((gStars / 12) * 100);
+        return `<div><div class="flex justify-between text-xs sm:text-sm font-extrabold mb-1"><span>${c.label}</span><span>${pct}% (${gStars}/12 ⭐)</span></div><div class="w-full h-3.5 bg-emerald-100 rounded-full overflow-hidden border border-emerald-300"><div class="h-full bg-gradient-to-r from-emerald-500 to-amber-400" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+
+      const achList = [
+        { title: 'First Step <em class="text-xs font-normal">(Langkah Pertama)</em>', desc: 'Complete any mission / Lengkapkan mana-mana misi', unlocked: totalStars >= 1, icon: '🌱' },
+        { title: 'Flip & Match Ace <em class="text-xs font-normal">(Pakar Kad & Padanan)</em>', desc: 'Play Flip Card or Picture Match / Main Kad Flip atau Padanan Gambar', unlocked: !!(state.missionStars[2] || state.missionStars[3] || state.missionStars[13] || state.missionStars[14]), icon: '🃏' },
+        { title: 'Target Shooter <em class="text-xs font-normal">(Penembak Sasaran)</em>', desc: 'Fire nuclei or gametes at targets / Tembak nukleus atau gamet ke sasaran', unlocked: !!(state.missionStars[6] || state.missionStars[11]), icon: '🎯' },
+        { title: '48-Star Legend <em class="text-xs font-normal">(Lagenda 48 Bintang)</em>', desc: 'Earn 48/48 Stars / Capai 48/48 Bintang', unlocked: totalStars === 48, icon: '👑' }
+      ];
+      document.getElementById('dash-achievements-grid').innerHTML = achList.map(a => `<div class="p-3.5 rounded-2xl border-2 ${a.unlocked ? 'bg-white border-amber-400' : 'bg-gray-100 border-gray-300 opacity-65'}"><div class="text-2xl">${a.unlocked ? a.icon : '🔒'}</div><div class="font-extrabold text-sm mt-1">${a.title}</div><div class="text-xs text-emerald-700">${a.desc}</div></div>`).join('');
+    }
+
     function openGame(gameId, missionId = null, showBriefing = false) {
       state.currentGameId = gameId;
       const gm = GAMES.find(g => g.id === gameId);
@@ -2001,13 +2092,6 @@
       `;
     }
 
-    /* =========================================================================
-       REUSABLE GAME ENGINES:
-       1. 3D FLIP MEMORY MATCH GAME (WITH CLEAR 3D SPIN ANIMATION)
-       2. PICTURE MATCH GAME
-       3. CROSSWORD PUZZLE
-       4. KILL-MAN SPELLING
-       ========================================================================= */
     function initFlipGameDeck(missionId, pairs, deckKey) {
       if (state[deckKey]) return state[deckKey];
       const cards = [];
@@ -2303,13 +2387,9 @@
       renderMissionWorkspace(missionId);
     }
 
-    /* =========================================================================
-       ALL 16 MISSIONS (INCLUDING TARGET SHOOTER IN MISSION 6 & MISSION 11)
-       ========================================================================= */
     function renderMissionWorkspace(missionId) {
       const ws = document.getElementById('mission-workspace');
 
-      // MISSION 1: 3D Flower Dissection
       if (missionId === 1) {
         const labels = ['Stigma', 'Style', 'Ovary', 'Ovule', 'Anther', 'Filament', 'Peduncle'];
         ws.innerHTML = `
@@ -2362,7 +2442,6 @@
         setTimeout(() => mount3DBotanyModel('m1-3d-box', 1, true), 30);
       }
 
-      // MISSION 2: 3D Flip Memory Game (6.1)
       else if (missionId === 2) {
         renderFlipMemoryGame(2, 'Game 1 (6.1) • Mission 2 of 4', '🃏 Floral Structure Flip Card Match', 'Permainan Kad Flip Struktur Bunga',
           'Flip two cards at a time to match each floral organ with its bilingual function.',
@@ -2374,7 +2453,6 @@
         ], 'm2FlipDeck', 'm2FlipOpen', 'm2FlipMatched');
       }
 
-      // MISSION 3: Picture Match Game (6.1)
       else if (missionId === 3) {
         renderPictureMatchGame(3, 'Game 1 (6.1) • Mission 3 of 4', '🖼️ Flower Anatomy Picture Match', 'Padanan Gambar Anatomi Bunga',
           'Click a floral structure picture on the left, then click its matching bilingual description on the right.',
@@ -2406,7 +2484,6 @@
         ], 'm3PicSelected', 'm3PicMatched', 'm3PicWrong');
       }
 
-      // MISSION 4: 6-Question Quiz (6.1)
       else if (missionId === 4) {
         renderQuizMission(4, 'Game 1 (6.1) • Mission 4 of 4', '🔍 Comprehensive Flower Quiz (6 Questions)', 'Kuiz Lengkap Struktur Bunga (6 Soalan)',
           'Answer all 6 bilingual questions. Wrong answers mark ✕ and reveal ✓ without blocking you.',
@@ -2420,7 +2497,6 @@
         ]);
       }
 
-      // MISSION 5: Moving Pollen Process + Quiz (6.2.1)
       else if (missionId === 5) {
         const stages = [
           { title: 'Stage 1: Microspore Mother Cell (2n)', bm: 'Peringkat 1: Sel Induk Mikrospora (2n)', desc: '4 pollen sacs inside anther lobes hold diploid microspore mother cells (2n). <em>(4 pundi debunga dalam lobus anter mengandungi sel induk mikrospora diploid 2n.)</em>' },
@@ -2460,7 +2536,6 @@
         `;
       }
 
-      // MISSION 6: SHOOTER GAME — Shoot Nuclei to Embryo Sac Zones (6.2.2)
       else if (missionId === 6) {
         const nucleiCount = Math.pow(2, state.m6MitosisCount);
         const fz = state.m6FiredZones;
@@ -2531,7 +2606,6 @@
         setTimeout(() => mount3DBotanyModel('m6-3d-box', 2, true), 30);
       }
 
-      // MISSION 7: Kill-Man Spelling (6.2)
       else if (missionId === 7) {
         renderKillManGame(7, 'Game 2 (6.2) • Mission 3 of 4', '💀 Kill-Man Spelling: Ovule Structure', 'Ejaan Kill-Man: Struktur Ovul',
           'Spell the ovule protective tissue layer correctly before lives run out.', 'Ejakan lapisan tisu pelindung ovul dengan betul sebelum nyawa habis.', {
@@ -2541,7 +2615,6 @@
         }, 'm7Hangman');
       }
 
-      // MISSION 8: 6-Question Gametogenesis Quiz (6.2)
       else if (missionId === 8) {
         renderQuizMission(8, 'Game 2 (6.2) • Mission 4 of 4', '📊 Gametogenesis Mastery Quiz (6 Questions)', 'Kuiz Penguasaan Gametogenesis (6 Soalan)',
           'Answer all 6 questions comparing pollen and embryo sac formation.', 'Jawab kesemua 6 soalan mengenai pembentukan debunga dan pundi embrio.', [
@@ -2554,7 +2627,6 @@
         ]);
       }
 
-      // MISSION 9: Moving Pollination & Pollen Tube Simulation + Quiz (6.3)
       else if (missionId === 9) {
         ws.innerHTML = `
           ${missionHeaderHtml(9, 'Game 3 (6.3) • Mission 1 of 4', '🐝 Moving Pollination & Pollen Tube Lab', 'Makmal Pergerakan Pendebungaan & Tiub Debunga',
@@ -2592,7 +2664,6 @@
         `;
       }
 
-      // MISSION 10: Crossword (6.3)
       else if (missionId === 10) {
         renderCrosswordPuzzle(10, 'Game 3 (6.3) • Mission 2 of 4', '🧩 Double Fertilisation Crossword', 'Teka Silang Kata Persenyawaan Ganda Dua',
           'Complete the 4 key terms from Subtopic 6.3.', 'Lengkapkan 4 istilah utama daripada Subtopik 6.3.', [
@@ -2603,7 +2674,6 @@
         ], 'm10Crossword', 'm10CrosswordChecked');
       }
 
-      // MISSION 11: SHOOTER GAME — Fire Male Gametes into Embryo Sac Targets (6.3)
       else if (missionId === 11) {
         const fired = state.m11Fired;
         const bothFired = fired.zygote && fired.endosperm;
@@ -2673,7 +2743,6 @@
         setTimeout(() => mount3DBotanyModel('m11-3d-box', 3, true), 30);
       }
 
-      // MISSION 12: 6-Question Bilingual & Importance Quiz (6.3)
       else if (missionId === 12) {
         renderQuizMission(12, 'Game 3 (6.3) • Mission 4 of 4', '🌱 Double Fertilisation & Bilingual SPM Quiz (6 Questions)', 'Kuiz Persenyawaan Ganda Dua & Istilah Dwibahasa (6 Soalan)',
           'Answer all 6 questions on bilingual labels and the importance of double fertilisation.',
@@ -2687,7 +2756,6 @@
         ]);
       }
 
-      // MISSION 13: Seed & Fruit Picture Match Game (6.4)
       else if (missionId === 13) {
         renderPictureMatchGame(13, 'Game 4 (6.4) • Mission 1 of 4', '🖼️ Post-Fertilization Picture Match', 'Padanan Gambar Selepas Persenyawaan',
           'Match each visual structure card on the left with its post-fertilisation transformation on the right.',
@@ -2719,7 +2787,6 @@
         ], 'm13PicSelected', 'm13PicMatched', 'm13PicWrong');
       }
 
-      // MISSION 14: 3D Flip Memory Game (6.4 & 6.5)
       else if (missionId === 14) {
         renderFlipMemoryGame(14, 'Game 4 (6.4–6.5) • Mission 2 of 4', '🃏 Seeds, Fruits & Survival 3D Flip Cards', 'Kad Flip 3D Biji Benih, Buah & Kemandirian',
           'Flip and match each key term from Subtopic 6.4 & 6.5 with its bilingual meaning.',
@@ -2731,7 +2798,6 @@
         ], 'm14FlipDeck', 'm14FlipOpen', 'm14FlipMatched');
       }
 
-      // MISSION 15: 4-Type Fruit Classifier (6.4)
       else if (missionId === 15) {
         const fruits = [
           { name: '🥭 Mango / Tomato / Pea', type: 'Simple Fruit', bmType: 'Buah Ringkas', hint: '1 flower with 1 carpel <em>(1 bunga dengan 1 karpel)</em>' },
@@ -2771,7 +2837,6 @@
         `;
       }
 
-      // MISSION 16: 6-Question Seed Survival & Mastery Boss Quiz (6.4 & 6.5)
       else if (missionId === 16) {
         renderQuizMission(16, 'Game 4 (6.5) • Mission 4 of 4', '👑 Seed Survival & Final Mastery Quiz (6 Questions)', 'Kuiz Kemandirian Biji Benih & Akhir (6 Soalan)',
           'Answer all 6 questions covering Subtopics 6.4 & 6.5.', 'Jawab kesemua 6 soalan merangkumi Subtopik 6.4 & 6.5.', [
@@ -2822,9 +2887,6 @@
       `;
     }
 
-    /* =========================================================================
-       TARGET SHOOTER & INTERACTION HANDLERS
-       ========================================================================= */
     function fireNucleiTarget(zone) {
       if (state.m6MitosisCount < 3 || state.m6FiredZones[zone]) return;
       playSfx('shoot');
@@ -2920,9 +2982,6 @@
       renderMissionWorkspace(missionId);
     }
 
-    /* =========================================================================
-       FLOWER CURSOR TRAIL & AMBIENT PARTICLES
-       ========================================================================= */
     function initFlowerCursorTrail() {
       const flowers = ['🌸', '🌼', '🌺', '💮'];
       let lastSpawn = 0;
